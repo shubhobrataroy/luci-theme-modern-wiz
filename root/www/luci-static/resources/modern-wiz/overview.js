@@ -30,7 +30,7 @@ const callRealtime = rpc.declare({
 
 const WINDOW = 180;          /* seconds of history drawn in a graph */
 const COLORS = [ 'var(--mwz-g1)', 'var(--mwz-g2)', 'var(--mwz-g3)' ];
-const PROTO = { pppoe: 'PPPoE', dhcp: 'DHCP', static: 'Static', dhcpv6: 'DHCPv6', qmi: 'QMI', mbim: 'MBIM', ncm: 'NCM', wireguard: 'WireGuard', modemmanager: 'Modem' };
+const PROTO = { pppoe: 'PPPoE', dhcp: 'DHCP', static: _('Static'), dhcpv6: 'DHCPv6', qmi: 'QMI', mbim: 'MBIM', ncm: 'NCM', wireguard: 'WireGuard', modemmanager: _('Modem') };
 const PSEUDO_FS = { tmpfs: 1, udev: 1, devtmpfs: 1, proc: 1, sysfs: 1, cgroup: 1, cgroup2: 1 };
 
 const ownHistory = {};       /* device -> samples, used when luci-bwc data is unavailable */
@@ -41,9 +41,9 @@ function duration(sec) {
 
 	const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
 
-	if (d > 0) return '%dd %dh'.format(d, h);
-	if (h > 0) return '%dh %dm'.format(h, m);
-	return '%dm'.format(m);
+	if (d > 0) return _('%dd %dh').format(d, h);
+	if (h > 0) return _('%dh %dm').format(h, m);
+	return _('%dm').format(m);
 }
 
 function size(bytes) {
@@ -64,6 +64,10 @@ function bitrate(bps) {
 	if (bps >= 1e7) return [ (bps / 1e6).toFixed(0), 'Mbit/s' ];
 	if (bps >= 1e6) return [ (bps / 1e6).toFixed(1), 'Mbit/s' ];
 	return [ (bps / 1e3).toFixed(0), 'kbit/s' ];
+}
+
+function escapeAttr(s) {
+	return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function linkSpeed(dev) {
@@ -115,10 +119,19 @@ function graph(series, color) {
 	const box = E('div', { 'class': 'mwz-graph', 'style': '--g-color:' + color });
 	const top = Math.max(1, Math.max.apply(null, series.down.concat(series.up, [ 0 ])));
 	const down = pathFor(series.down, top), up = pathFor(series.up, top);
-	const span = Math.round((series.seconds || 0) / 60);
+	const seconds = Math.max(0, Math.round(series.seconds || 0));
+	const span = Math.round(seconds / 60);
 	const peak = bitrate(top);
+	const captionArgs = { minutes: span, seconds: seconds, peak_value: peak[0], peak_unit: peak[1] };
+	const caption = span > 0
+		? N_(span,
+			'Download (solid) and upload (dashed), last %{minutes} minute · peak %{peak_value} %{peak_unit}',
+			'Download (solid) and upload (dashed), last %{minutes} minutes · peak %{peak_value} %{peak_unit}').format(captionArgs)
+		: N_(seconds,
+			'Download (solid) and upload (dashed), last %{seconds} second · peak %{peak_value} %{peak_unit}',
+			'Download (solid) and upload (dashed), last %{seconds} seconds · peak %{peak_value} %{peak_unit}').format(captionArgs);
 
-	let svg = '<svg role="img" aria-label="Traffic graph" viewBox="0 0 300 72" preserveAspectRatio="none">' +
+	let svg = '<svg role="img" aria-label="' + escapeAttr(_('Traffic graph')) + '" viewBox="0 0 300 72" preserveAspectRatio="none">' +
 		'<path class="g-grid" d="M0 24.5h300M0 47.5h300M0 71.5h300"/>';
 
 	if (down)
@@ -128,11 +141,7 @@ function graph(series, color) {
 		svg += '<path class="g-up" d="' + up + '"/>';
 
 	box.innerHTML = svg + '</svg>';
-	box.appendChild(E('small', {}, [
-		down
-			? _('Download (solid) and upload (dashed)') + ', ' + (span > 1 ? 'last %d minutes'.format(span) : (span == 1 ? 'last minute' : 'last %d seconds'.format(series.seconds || 0))) + ' · peak %s %s'.format(peak[0], peak[1])
-			: _('Collecting data...')
-	]));
+	box.appendChild(E('small', {}, [ down ? caption : _('Collecting data...') ]));
 
 	return box;
 }
@@ -337,24 +346,59 @@ function loadAll() {
 	});
 }
 
+function gradedHeadline(text) {
+	const h = E('h1', { 'class': 'mwz-headline' });
+	let target = h;
+
+	String(text).split(/(<em>|<\/em>)/).forEach(function(part) {
+		if (part == '<em>') {
+			target = E('span', { 'class': 'grad' });
+			h.appendChild(target);
+		}
+		else if (part == '</em>') {
+			target = h;
+		}
+		else if (part != '') {
+			target.appendChild(document.createTextNode(part));
+		}
+	});
+
+	return h;
+}
+
 function renderHeadline(data) {
 	const total = data.wans.length;
 	const online = data.wans.filter(function(w) { return w.up }).length;
 	const devices = countDevices(data);
-	const parts = [];
+	const args = { total: total, online: online, devices: devices };
+	let text;
 
 	if (total == 0)
-		parts.push('No uplink ', E('span', { 'class': 'grad' }, [ 'configured,' ]));
+		text = N_(devices,
+			'No uplink <em>configured,</em> %{devices} device <em>connected.</em>',
+			'No uplink <em>configured,</em> %{devices} devices <em>connected.</em>').format(args);
+	else if (online == total && total == 1)
+		text = N_(devices,
+			'Uplink <em>online,</em> %{devices} device <em>connected.</em>',
+			'Uplink <em>online,</em> %{devices} devices <em>connected.</em>').format(args);
+	else if (online == total && total == 2)
+		text = N_(devices,
+			'Both uplinks <em>online,</em> %{devices} device <em>connected.</em>',
+			'Both uplinks <em>online,</em> %{devices} devices <em>connected.</em>').format(args);
 	else if (online == total)
-		parts.push(total == 1 ? 'Uplink ' : (total == 2 ? 'Both uplinks ' : 'All %d uplinks '.format(total)),
-			E('span', { 'class': 'grad' }, [ 'online,' ]));
+		text = N_(devices,
+			'All %{total} uplinks <em>online,</em> %{devices} device <em>connected.</em>',
+			'All %{total} uplinks <em>online,</em> %{devices} devices <em>connected.</em>').format(args);
+	else if (total == 1)
+		text = N_(devices,
+			'Uplink <em>offline,</em> %{devices} device <em>connected.</em>',
+			'Uplink <em>offline,</em> %{devices} devices <em>connected.</em>').format(args);
 	else
-		parts.push('%d of %d uplinks '.format(online, total), E('span', { 'class': 'grad' }, [ 'online,' ]));
+		text = N_(devices,
+			'%{online} of %{total} uplinks <em>online,</em> %{devices} device <em>connected.</em>',
+			'%{online} of %{total} uplinks <em>online,</em> %{devices} devices <em>connected.</em>').format(args);
 
-	parts.push(' %d %s '.format(devices, devices == 1 ? 'device' : 'devices'),
-		E('span', { 'class': 'grad' }, [ 'connected.' ]));
-
-	return E('h1', { 'class': 'mwz-headline' }, parts);
+	return gradedHeadline(text);
 }
 
 function renderWans(data) {
@@ -379,7 +423,7 @@ function renderWans(data) {
 		const meta = [ PROTO[wan.proto] || String(wan.proto || '').toUpperCase(), dev ];
 
 		if (wan.up)
-			meta.push('up ' + duration(wan.uptime));
+			meta.push(_('up %s').format(duration(wan.uptime)));
 
 		return E('div', { 'class': 'mwz-wan' }, [
 			E('div', { 'class': 'mwz-wan-id' }, [
@@ -397,7 +441,7 @@ function renderWans(data) {
 		]);
 	});
 
-	return card(data.wans.length > 1 ? 'MultiWAN' : 'Internet', rows,
+	return card(data.wans.length > 1 ? _('MultiWAN') : _('Internet'), rows,
 		chips.length ? [ E('div', { 'class': 'mwz-chips' }, chips) ] : []);
 }
 
@@ -436,16 +480,16 @@ function renderMemory(data) {
 	}).slice(0, 3);
 
 	const rows = mounts.map(function(m) {
-		return [ m.mount === '/' ? 'Root (/)' : m.mount, '%s of %s'.format(size(m.size - m.free), size(m.size)) ];
+		return [ m.mount === '/' ? _('Root (/)') : m.mount, _('%s of %s').format(size(m.size - m.free), size(m.size)) ];
 	});
 
 	if (data.info.swap && data.info.swap.total > 0)
-		rows.push([ _('Swap'), '%s of %s'.format(size(data.info.swap.total - data.info.swap.free), size(data.info.swap.total)) ]);
+		rows.push([ _('Swap'), _('%s of %s').format(size(data.info.swap.total - data.info.swap.free), size(data.info.swap.total)) ]);
 
-	return card('Memory and storage', [
+	return card(_('Memory and storage'), [
 		E('div', { 'class': 'mwz-big' }, [
-			E('span', {}, [ 'Memory in use' ]),
-			E('b', {}, [ pct + '% ', E('small', {}, [ 'of ' + size(total) ]) ])
+			E('span', {}, [ _('Memory in use') ]),
+			E('b', {}, [ pct + '% ', E('small', {}, [ _('of %s').format(size(total)) ]) ])
 		]),
 		E('div', { 'class': 'mwz-bar', 'aria-hidden': 'true' }, [ E('div', { 'style': 'width:' + pct + '%' }) ]),
 		kv(rows)
@@ -475,7 +519,7 @@ function renderPorts(data) {
 	return card(_('Ports'), ports.slice(0, 8).map(function(p) {
 		const speed = linkSpeed(data.netdevs[p.device]);
 		const ico = E('span', { 'class': 'mwz-port-ico' });
-		const role = wanByDev[p.device] ? 'WAN · ' + wanByDev[p.device] : String(p.role || '').toUpperCase();
+		const role = wanByDev[p.device] ? 'WAN · ' + wanByDev[p.device] : (p.role == 'unknown' ? _('Unknown') : String(p.role || '').toUpperCase());
 
 		ico.innerHTML = PORT_ICON;
 
@@ -526,7 +570,7 @@ function renderNetworks(data) {
 				tbody
 			])
 		])
-	], [ E('a', { 'class': 'mwz-pillbtn', 'href': L.url('admin/network/network') }, [ 'Manage interfaces' ]) ]);
+	], [ E('a', { 'class': 'mwz-pillbtn', 'href': L.url('admin/network/network') }, [ _('Manage interfaces') ]) ]);
 }
 
 function render(data) {

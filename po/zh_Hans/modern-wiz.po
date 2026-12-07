@@ -1,0 +1,218 @@
+# luci-theme-modern-wiz simplified Chinese translations.
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-theme-modern-wiz\n"
+"PO-Revision-Date: 2026-12-07 00:00+0800\n"
+"Last-Translator: ZagWrt Contributors\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Grant read access to the data shown on the Modern Wiz overview dashboard"
+msgstr "授予读取 Modern Wiz 概览仪表盘所示数据的权限"
+
+msgid "Navigation"
+msgstr "导航"
+
+msgid "Toggle dark mode"
+msgstr "切换深色模式"
+
+msgid "No password set!"
+msgstr "未设置密码！"
+
+msgid "There is no password set on this router. Please configure a root password to protect the web interface."
+msgstr "此路由器尚未设置密码。请配置 root 密码以保护 Web 界面。"
+
+msgid "Go to password configuration..."
+msgstr "前往密码配置…"
+
+msgid "System running in recovery (initramfs) mode."
+msgstr "系统正以恢复（initramfs）模式运行。"
+
+msgid "No changes to settings will be stored and are lost after rebooting. This mode should only be used to install a firmware upgrade"
+msgstr "此模式下对设置的任何更改都不会保存，重启后将会丢失。此模式仅应用于安装固件升级"
+
+msgid "Go to firmware upgrade..."
+msgstr "前往固件升级…"
+
+msgid "JavaScript required!"
+msgstr "需要 JavaScript！"
+
+msgid "You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr "必须在浏览器中启用 JavaScript，否则 LuCI 无法正常工作。"
+
+msgid "Powered by %s / %s"
+msgstr "由 %s / %s 提供支持"
+
+msgid "Powered by %s / %s / %s"
+msgstr "由 %s / %s 提供支持 / %s"
+
+msgid "Lua compatibility mode active"
+msgstr "Lua 兼容模式已启用"
+
+msgid "Your network, <span class=\"grad\">calmly</span> under <span class=\"grad\">control.</span>"
+msgstr "您的网络，<span class=\"grad\">井然有序，</span>尽在<span class=\"grad\">掌控。</span>"
+
+msgid "Authorization Required"
+msgstr "需要授权"
+
+msgid "Please enter your username and password."
+msgstr "请输入您的用户名和密码。"
+
+msgid "Invalid username and/or password! Please try again."
+msgstr "用户名和/或密码无效！请重试。"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Log in"
+msgstr "登录"
+
+msgid "Static"
+msgstr "静态"
+
+msgid "Modem"
+msgstr "调制解调器"
+
+msgid "%dd %dh"
+msgstr "%d 天 %d 小时"
+
+msgid "%dh %dm"
+msgstr "%d 小时 %d 分钟"
+
+msgid "%dm"
+msgstr "%d 分钟"
+
+msgid "Up"
+msgstr "已连接"
+
+msgid "Download (solid) and upload (dashed), last %{minutes} minute · peak %{peak_value} %{peak_unit}"
+msgid_plural "Download (solid) and upload (dashed), last %{minutes} minutes · peak %{peak_value} %{peak_unit}"
+msgstr[0] "下载（实线）和上传（虚线），最近 %{minutes} 分钟 · 峰值 %{peak_value} %{peak_unit}"
+
+msgid "Download (solid) and upload (dashed), last %{seconds} second · peak %{peak_value} %{peak_unit}"
+msgid_plural "Download (solid) and upload (dashed), last %{seconds} seconds · peak %{peak_value} %{peak_unit}"
+msgstr[0] "下载（实线）和上传（虚线），最近 %{seconds} 秒 · 峰值 %{peak_value} %{peak_unit}"
+
+msgid "Traffic graph"
+msgstr "流量图表"
+
+msgid "Collecting data..."
+msgstr "正在收集数据…"
+
+msgid "No uplink <em>configured,</em> %{devices} device <em>connected.</em>"
+msgid_plural "No uplink <em>configured,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] "<em>未配置上行链路，</em>%{devices} 台设备<em>已连接。</em>"
+
+msgid "Uplink <em>online,</em> %{devices} device <em>connected.</em>"
+msgid_plural "Uplink <em>online,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] "<em>上行链路在线，</em>%{devices} 台设备<em>已连接。</em>"
+
+msgid "Both uplinks <em>online,</em> %{devices} device <em>connected.</em>"
+msgid_plural "Both uplinks <em>online,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] "<em>两条上行链路均在线，</em>%{devices} 台设备<em>已连接。</em>"
+
+msgid "All %{total} uplinks <em>online,</em> %{devices} device <em>connected.</em>"
+msgid_plural "All %{total} uplinks <em>online,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] "<em>全部 %{total} 条上行链路在线，</em>%{devices} 台设备<em>已连接。</em>"
+
+msgid "Uplink <em>offline,</em> %{devices} device <em>connected.</em>"
+msgid_plural "Uplink <em>offline,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] "<em>上行链路离线，</em>%{devices} 台设备<em>已连接。</em>"
+
+msgid "%{online} of %{total} uplinks <em>online,</em> %{devices} device <em>connected.</em>"
+msgid_plural "%{online} of %{total} uplinks <em>online,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] "<em>%{total} 条上行链路中 %{online} 条在线，</em>%{devices} 台设备<em>已连接。</em>"
+
+msgid "up %s"
+msgstr "在线 %s"
+
+msgid "Online"
+msgstr "在线"
+
+msgid "Offline"
+msgstr "离线"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "MultiWAN"
+msgstr "多 WAN"
+
+msgid "Internet"
+msgstr "互联网"
+
+msgid "System"
+msgstr "系统"
+
+msgid "Uptime"
+msgstr "运行时间"
+
+msgid "Model"
+msgstr "型号"
+
+msgid "Firmware"
+msgstr "固件"
+
+msgid "Kernel"
+msgstr "内核"
+
+msgid "Load"
+msgstr "负载"
+
+msgid "Temperature"
+msgstr "温度"
+
+msgid "Root (/)"
+msgstr "根目录 (/)"
+
+msgid "%s of %s"
+msgstr "%s / %s"
+
+msgid "Swap"
+msgstr "交换空间"
+
+msgid "Memory and storage"
+msgstr "内存和存储"
+
+msgid "Memory in use"
+msgstr "内存使用率"
+
+msgid "of %s"
+msgstr "共 %s"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Ports"
+msgstr "端口"
+
+msgid "No link"
+msgstr "无链路"
+
+msgid "Down"
+msgstr "已断开"
+
+msgid "Networks"
+msgstr "网络"
+
+msgid "Network"
+msgstr "网络"
+
+msgid "Device"
+msgstr "设备"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "Manage interfaces"
+msgstr "管理接口"
