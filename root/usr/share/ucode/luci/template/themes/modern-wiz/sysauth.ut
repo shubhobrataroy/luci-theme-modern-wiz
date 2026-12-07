@@ -17,7 +17,7 @@
 	</div>
 
 	<div class="mwz-login-body">
-		<h1>Your network, <span class="grad">calmly</span> under <span class="grad">control.</span></h1>
+		<h1>{{ _('Your network, <span class="grad">calmly</span> under <span class="grad">control.</span>') }}</h1>
 
 		<form method="post" class="mwz-login-card">
 			<div>
@@ -43,7 +43,7 @@
 	</div>
 
 	<footer>
-		Powered by {{ version.luciname }} ({{ version.luciversion }}) / {{ version.distname }} {{ version.distversion }}
+		{{ sprintf(_('Powered by %s / %s'), `${version.luciname} (${version.luciversion})`, `${version.distname} ${version.distversion}`) }}
 	</footer>
 </div>
 

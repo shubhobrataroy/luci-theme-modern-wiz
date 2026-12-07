@@ -6,17 +6,15 @@
 		{% if (!blank_page): %}
 				</div>
 				<footer>
-					<span>
-						Powered by
-						<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
-							{{ version.luciname }} ({{ version.luciversion }})</a>
-						/
-						<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
-							{{ version.distname }} {{ version.distversion }} ({{ version.distrevision }})</a>
-						{% if (lua_active): %}
-							/ {{ _('Lua compatibility mode active') }}
-						{% endif %}
-					</span>
+					{%
+						const luci_label = `${version.luciname} (${version.luciversion})`;
+						const dist_label = `${version.distname} ${version.distversion} (${version.distrevision})`;
+						const luci_link = `<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">${entityencode(luci_label, true)}</a>`;
+						const dist_link = `<a href="${entityencode(version.disturl ?? '#', true)}" target="_blank" rel="noreferrer">${entityencode(dist_label, true)}</a>`;
+					-%}
+					<span>{{ lua_active
+						? sprintf(_('Powered by %s / %s / %s'), luci_link, dist_link, _('Lua compatibility mode active'))
+						: sprintf(_('Powered by %s / %s'), luci_link, dist_link) }}</span>
 					<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
 				</footer>
 			</div>
