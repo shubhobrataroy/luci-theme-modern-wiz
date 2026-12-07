@@ -1,0 +1,220 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-theme-modern-wiz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Grant read access to the data shown on the Modern Wiz overview dashboard"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
+
+msgid "Toggle dark mode"
+msgstr ""
+
+msgid "No password set!"
+msgstr ""
+
+msgid "There is no password set on this router. Please configure a root password to protect the web interface."
+msgstr ""
+
+msgid "Go to password configuration..."
+msgstr ""
+
+msgid "System running in recovery (initramfs) mode."
+msgstr ""
+
+msgid "No changes to settings will be stored and are lost after rebooting. This mode should only be used to install a firmware upgrade"
+msgstr ""
+
+msgid "Go to firmware upgrade..."
+msgstr ""
+
+msgid "JavaScript required!"
+msgstr ""
+
+msgid "You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr ""
+
+msgid "Powered by %s / %s"
+msgstr ""
+
+msgid "Powered by %s / %s / %s"
+msgstr ""
+
+msgid "Lua compatibility mode active"
+msgstr ""
+
+msgid "Your network, <span class=\"grad\">calmly</span> under <span class=\"grad\">control.</span>"
+msgstr ""
+
+msgid "Authorization Required"
+msgstr ""
+
+msgid "Please enter your username and password."
+msgstr ""
+
+msgid "Invalid username and/or password! Please try again."
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Log in"
+msgstr ""
+
+msgid "Static"
+msgstr ""
+
+msgid "Modem"
+msgstr ""
+
+msgid "%dd %dh"
+msgstr ""
+
+msgid "%dh %dm"
+msgstr ""
+
+msgid "%dm"
+msgstr ""
+
+msgid "Up"
+msgstr ""
+
+msgid "Download (solid) and upload (dashed), last %{minutes} minute · peak %{peak_value} %{peak_unit}"
+msgid_plural "Download (solid) and upload (dashed), last %{minutes} minutes · peak %{peak_value} %{peak_unit}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Download (solid) and upload (dashed), last %{seconds} second · peak %{peak_value} %{peak_unit}"
+msgid_plural "Download (solid) and upload (dashed), last %{seconds} seconds · peak %{peak_value} %{peak_unit}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Traffic graph"
+msgstr ""
+
+msgid "Collecting data..."
+msgstr ""
+
+msgid "No uplink <em>configured,</em> %{devices} device <em>connected.</em>"
+msgid_plural "No uplink <em>configured,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Uplink <em>online,</em> %{devices} device <em>connected.</em>"
+msgid_plural "Uplink <em>online,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Both uplinks <em>online,</em> %{devices} device <em>connected.</em>"
+msgid_plural "Both uplinks <em>online,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "All %{total} uplinks <em>online,</em> %{devices} device <em>connected.</em>"
+msgid_plural "All %{total} uplinks <em>online,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Uplink <em>offline,</em> %{devices} device <em>connected.</em>"
+msgid_plural "Uplink <em>offline,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%{online} of %{total} uplinks <em>online,</em> %{devices} device <em>connected.</em>"
+msgid_plural "%{online} of %{total} uplinks <em>online,</em> %{devices} devices <em>connected.</em>"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "up %s"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "Offline"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "MultiWAN"
+msgstr ""
+
+msgid "Internet"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "Uptime"
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Firmware"
+msgstr ""
+
+msgid "Kernel"
+msgstr ""
+
+msgid "Load"
+msgstr ""
+
+msgid "Temperature"
+msgstr ""
+
+msgid "Root (/)"
+msgstr ""
+
+msgid "%s of %s"
+msgstr ""
+
+msgid "Swap"
+msgstr ""
+
+msgid "Memory and storage"
+msgstr ""
+
+msgid "Memory in use"
+msgstr ""
+
+msgid "of %s"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Ports"
+msgstr ""
+
+msgid "No link"
+msgstr ""
+
+msgid "Down"
+msgstr ""
+
+msgid "Networks"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Device"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Manage interfaces"
+msgstr ""
